@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Casey — Builder</title>
+    <title>Casey Wilcox — Product Engineer</title>
+    <meta name="description" content="Casey Wilcox — Senior Product Engineer at Jiga. Previously founding CTO of a YC-backed startup (S23). Builder of developer tooling, infra automation, and AI products.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -22,6 +23,8 @@
             --green-dim: #5a8a6a33;
         }
 
+        html { color-scheme: dark; }
+
         body {
             font-family: 'DM Mono', monospace;
             background: var(--bg);
@@ -30,7 +33,19 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* The fluid sits above the page background and below the page itself. */
+        .fluid {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
         .container {
+            position: relative;
+            z-index: 1;
             max-width: 720px;
             margin: 0 auto;
             padding: 80px 24px 120px;
@@ -57,7 +72,6 @@
         .intro {
             font-size: 0.85rem;
             color: var(--text-muted);
-            max-width: 480px;
             font-weight: 300;
         }
 
@@ -86,10 +100,56 @@
             border-bottom: 1px solid var(--border);
         }
 
+        /* Stack */
+        .stack-row {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+        }
+
+        .stack-row:last-child {
+            border-bottom: none;
+        }
+
+        .stack-key {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            padding-top: 5px;
+            font-weight: 300;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.68rem;
+            color: var(--text);
+            background: #ffffff08;
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .tag:hover {
+            border-color: #3a3a3a;
+            color: var(--accent);
+        }
+
         .project {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
+            gap: 16px;
             padding: 14px 0;
             border-bottom: 1px solid var(--border);
             transition: border-color 0.3s;
@@ -126,6 +186,13 @@
             font-size: 0.75rem;
             color: var(--text-muted);
             font-weight: 300;
+        }
+
+        .project-stack {
+            font-size: 0.65rem;
+            color: #4e4a44;
+            font-weight: 300;
+            margin-top: 2px;
         }
 
         .badge {
@@ -168,6 +235,7 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
+            gap: 16px;
         }
 
         .role-title {
@@ -199,6 +267,17 @@
             margin-top: 4px;
         }
 
+        .edu {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .edu strong {
+            color: var(--text);
+            font-weight: 400;
+        }
+
         footer {
             margin-top: 80px;
             padding-top: 20px;
@@ -208,6 +287,7 @@
             font-weight: 300;
             display: flex;
             gap: 24px;
+            flex-wrap: wrap;
         }
 
         footer a {
@@ -227,15 +307,106 @@
             h1 { font-size: 2.4rem; }
             .project { flex-direction: column; gap: 8px; }
             .role-header { flex-direction: column; gap: 4px; }
+            .stack-row { grid-template-columns: 1fr; gap: 8px; }
+            .stack-key { padding-top: 0; }
         }
     </style>
 </head>
 <body>
+    <canvas class="fluid" aria-hidden="true"></canvas>
+
     <div class="container">
         <header>
             <h1>Casey builds <em>things</em></h1>
-            <p class="intro">Founder and engineer. I just love building things. Currently CTO at <a href="https://tryterracotta.com">Terracotta</a> (YC S23) — AI-powered infra automation.</p>
+            <p class="intro">Founder and engineer — I just love building things. Now a Senior Product Engineer at <a href="https://jiga.io" target="_blank" rel="noopener">Jiga</a>; before that, five years as founding CTO of a YC-backed startup (S23), shipping four products from zero to paying customers across infrastructure, APIs, and full-stack — including LLM-powered developer tooling in production.</p>
         </header>
+
+        <section>
+            <div class="section-label">Stack</div>
+
+            <div class="stack-row">
+                <div class="stack-key">Languages</div>
+                <div class="tags">
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Rust</span>
+                </div>
+            </div>
+
+            <div class="stack-row">
+                <div class="stack-key">Backend &amp; Data</div>
+                <div class="tags">
+                    <span class="tag">Node.js</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">REST API design</span>
+                    <span class="tag">Event-driven services</span>
+                </div>
+            </div>
+
+            <div class="stack-row">
+                <div class="stack-key">Frontend</div>
+                <div class="tags">
+                    <span class="tag">React</span>
+                    <span class="tag">Vue</span>
+                    <span class="tag">SCSS</span>
+                    <span class="tag">Tailwind</span>
+                    <span class="tag">shadcn/ui</span>
+                </div>
+            </div>
+
+            <div class="stack-row">
+                <div class="stack-key">Infra &amp; DevOps</div>
+                <div class="tags">
+                    <span class="tag">AWS</span>
+                    <span class="tag">Terraform</span>
+                    <span class="tag">Docker</span>
+                    <span class="tag">GitHub Actions</span>
+                    <span class="tag">CI/CD</span>
+                </div>
+            </div>
+
+            <div class="stack-row">
+                <div class="stack-key">AI / ML</div>
+                <div class="tags">
+                    <span class="tag">LLM API integration</span>
+                    <span class="tag">MCP</span>
+                    <span class="tag">Prompt design &amp; eval</span>
+                    <span class="tag">Retrieval over code</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-label">Projects</div>
+
+            <div class="project">
+                <div class="project-left">
+                    <div class="project-name"><a href="https://getfally.com" target="_blank" rel="noopener">Fally</a></div>
+                    <div class="project-desc">Records your real job interview and gives one page of feedback afterward — nothing runs live during the call.</div>
+                    <div class="project-stack">Tauri · Rust · TypeScript · Node · Postgres · Stripe · Deepgram · Claude</div>
+                </div>
+                <span class="badge badge-active">Active</span>
+            </div>
+
+            <div class="project">
+                <div class="project-left">
+                    <div class="project-name"><a href="https://changable.ai" target="_blank" rel="noopener">Changable.ai</a></div>
+                    <div class="project-desc">Turns GitHub activity into readable release notes, filtering noise commits from real feature work.</div>
+                </div>
+                <span class="badge badge-active">Active</span>
+            </div>
+
+            <div class="project">
+                <div class="project-left">
+                    <div class="project-name"><a href="https://primarch.sh" target="_blank" rel="noopener">Primarch.sh</a></div>
+                    <div class="project-desc">Open-source, GPU-accelerated terminal with workspace memory, built-in git, and smart alerts.</div>
+                    <div class="project-stack">Rust</div>
+                </div>
+                <span class="badge badge-active">Open source</span>
+            </div>
+        </section>
 
         <section>
             <div class="section-label">Companies</div>
@@ -243,15 +414,15 @@
             <div class="project">
                 <div class="project-left">
                     <div class="project-name"><a href="https://tryterracotta.com" target="_blank" rel="noopener">Terracotta</a></div>
-                    <div class="project-desc">AI-powered Infrastructure as Code pipeline reviews</div>
+                    <div class="project-desc">AI reviews for Terraform PRs — flags risk and compliance on plans with hundreds of resources.</div>
                 </div>
-                <span class="badge badge-active">Active</span>
+                <span class="badge badge-active">YC S23</span>
             </div>
 
             <div class="project">
                 <div class="project-left">
-                    <div class="project-name">Opsberry</div>
-                    <div class="project-desc">Infrastructure automation</div>
+                    <div class="project-name">OpsBerry</div>
+                    <div class="project-desc">Infrastructure automation with visual workflows and AI-assisted review for DevOps teams.</div>
                 </div>
                 <span class="badge badge-evolved">Became Terracotta</span>
             </div>
@@ -259,7 +430,7 @@
             <div class="project">
                 <div class="project-left">
                     <div class="project-name">Hatchfi</div>
-                    <div class="project-desc">Plaid for crypto — unified API for wallets &amp; exchanges</div>
+                    <div class="project-desc">Plaid for crypto — one normalized API across third-party wallets &amp; exchanges.</div>
                 </div>
                 <span class="badge badge-evolved">Pivoted</span>
             </div>
@@ -267,45 +438,9 @@
             <div class="project">
                 <div class="project-left">
                     <div class="project-name">Monitaur</div>
-                    <div class="project-desc">Datadog for crypto — monitoring &amp; observability</div>
+                    <div class="project-desc">Monitoring &amp; observability for smart contracts and wallet infrastructure.</div>
                 </div>
                 <span class="badge badge-archived">2022</span>
-            </div>
-        </section>
-
-        <section>
-            <div class="section-label">Side Projects</div>
-
-            <div class="project">
-                <div class="project-left">
-                    <div class="project-name"><a href="https://changable.ai" target="_blank" rel="noopener">Changable.ai</a></div>
-                    <div class="project-desc">AI-powered changelogs from your GitHub commits</div>
-                </div>
-                <span class="badge badge-active">Active</span>
-            </div>
-
-            <div class="project">
-                <div class="project-left">
-                    <div class="project-name">Apollo</div>
-                    <div class="project-desc">Decentralized marketplace — Gumroad for crypto</div>
-                </div>
-                <span class="badge badge-archived">2021 – 2022</span>
-            </div>
-
-            <div class="project">
-                <div class="project-left">
-                    <div class="project-name">Kivo.so</div>
-                    <div class="project-desc">Link-in-bio with crypto wallet support</div>
-                </div>
-                <span class="badge badge-archived">2022 – 2023</span>
-            </div>
-
-            <div class="project">
-                <div class="project-left">
-                    <div class="project-name">Promoso</div>
-                    <div class="project-desc">AI-generated content for real estate firms</div>
-                </div>
-                <span class="badge badge-archived">2021</span>
             </div>
         </section>
 
@@ -314,27 +449,19 @@
 
             <div class="role">
                 <div class="role-header">
-                    <div class="role-title">CTO &amp; Co-founder</div>
-                    <div class="role-period">Jan 2023 – Present</div>
+                    <div class="role-title">Senior Product Engineer</div>
+                    <div class="role-period">Oct 2026 – Present</div>
+                </div>
+                <div class="role-company">Jiga (remote)</div>
+            </div>
+
+            <div class="role">
+                <div class="role-header">
+                    <div class="role-title">Founding Engineer &amp; CTO</div>
+                    <div class="role-period">Sep 2021 – Oct 2026</div>
                 </div>
                 <div class="role-company">Terracotta AI (YC S23)</div>
-            </div>
-
-            <div class="role">
-                <div class="role-header">
-                    <div class="role-title">Founder &amp; CTO</div>
-                    <div class="role-period">Sep 2021 – Dec 2022</div>
-                </div>
-                <div class="role-company">Hatchfi</div>
-                <div class="role-detail">Pivoted due to regulatory changes — same company became Terracotta</div>
-            </div>
-
-            <div class="role">
-                <div class="role-header">
-                    <div class="role-title">Software Engineer</div>
-                    <div class="role-period">Feb 2021 – May 2022</div>
-                </div>
-                <div class="role-company">Forem</div>
+                <div class="role-detail">Shipped four products from zero to paying customers; set technical direction and mentored a team of 3.</div>
             </div>
 
             <div class="role">
@@ -343,7 +470,16 @@
                     <div class="role-period">Sep 2021 – Mar 2022</div>
                 </div>
                 <div class="role-company">Buildspace</div>
-                <div class="role-detail">Taught smart contract development, helped grow from 10k to 120k users</div>
+                <div class="role-detail">Built Solidity projects and curriculum; helped grow the platform from 10k to 120k users.</div>
+            </div>
+
+            <div class="role">
+                <div class="role-header">
+                    <div class="role-title">Support Engineer</div>
+                    <div class="role-period">Feb 2021 – May 2022</div>
+                </div>
+                <div class="role-company">Forem (open-source platform powering DEV.to)</div>
+                <div class="role-detail">Promoted from Technical Community Manager; built internal tooling that cut issue resolution time.</div>
             </div>
 
             <div class="role">
@@ -352,6 +488,7 @@
                     <div class="role-period">Nov 2018 – Feb 2021</div>
                 </div>
                 <div class="role-company">Dash Web Design</div>
+                <div class="role-detail">Web design &amp; development agency — client acquisition, scoping, and full-stack delivery.</div>
             </div>
 
             <div class="role">
@@ -359,14 +496,589 @@
                     <div class="role-title">Head of Customer Support</div>
                     <div class="role-period">Aug 2017 – Jun 2018</div>
                 </div>
-                <div class="role-company">Farmstead (YC backed)</div>
+                <div class="role-company">Farmstead (YC-backed)</div>
             </div>
         </section>
 
+        <section>
+            <div class="section-label">Education</div>
+            <p class="edu"><strong>Monterey Peninsula College</strong> — Computer Science coursework. Self-taught engineer, programming since age 13.</p>
+        </section>
+
         <footer>
-            <a href="https://github.com/FounderCasey">GitHub</a>
-            <a href="https://x.com/ioscasey">Twitter</a>
+            <a href="https://github.com/FounderCasey" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://x.com/ioscasey" target="_blank" rel="noopener">Twitter</a>
+            <a href="https://linkedin.com/in/caseyatdash" target="_blank" rel="noopener">LinkedIn</a>
         </footer>
     </div>
+
+    <script>
+    /*
+     * A faint fluid behind the page that the pointer stirs, over a slow tide of smoke
+     * rolling along the bottom. A small Eulerian solver in WebGL2 — Stam's "stable
+     * fluids" laid out as in GPU Gems ch. 38. Ported from the gpu-check landing page.
+     * Left out entirely for reduced motion or without WebGL2.
+     */
+    (function () {
+        'use strict';
+
+        var canvas = document.querySelector('.fluid');
+        if (!canvas) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            canvas.remove();
+            return;
+        }
+
+        // Warm thermal ramp, cold → hot: indigo, plum, warm red, terracotta, amber, cream.
+        var RAMP_HEX = ['#160a2e', '#6a1a78', '#b8324f', '#d4663c', '#e8a94e', '#f5ecd2'];
+        var MAX_ALPHA = 0.17;
+
+        function rgb(hex) {
+            var n = parseInt(hex.slice(1), 16);
+            return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+        }
+        var RAMP = RAMP_HEX.map(rgb);
+
+        var SIM_RES = 128;
+        var DYE_RES = 512;
+        var PRESSURE_ITERATIONS = 20;
+        var CURL = 18;
+        var VELOCITY_DISSIPATION = 2;
+        var DYE_DISSIPATION = 2.2;
+        var HEAT_DISSIPATION = 3.4;
+        var SPLAT_FORCE = 2400;
+        var SPLAT_RADIUS = 0.0012;
+        var TIDE_STRENGTH = 7;
+        var SEED_AMOUNT = 3;
+        var RAMP_STOPS = 6;
+
+        var VERTEX = '#version 300 es\n' +
+            'in vec2 aPosition;\n' +
+            'out vec2 vUv, vL, vR, vT, vB;\n' +
+            'uniform vec2 texelSize;\n' +
+            'void main() {\n' +
+            '  vUv = aPosition * 0.5 + 0.5;\n' +
+            '  vL = vUv - vec2(texelSize.x, 0.0);\n' +
+            '  vR = vUv + vec2(texelSize.x, 0.0);\n' +
+            '  vT = vUv + vec2(0.0, texelSize.y);\n' +
+            '  vB = vUv - vec2(0.0, texelSize.y);\n' +
+            '  gl_Position = vec4(aPosition, 0.0, 1.0);\n' +
+            '}';
+
+        var HEAD = '#version 300 es\n' +
+            'precision highp float;\n' +
+            'precision highp sampler2D;\n' +
+            'in vec2 vUv, vL, vR, vT, vB;\n' +
+            'out vec4 o;\n';
+
+        var SHADERS = {
+            splat: HEAD +
+                'uniform sampler2D uTarget;\n' +
+                'uniform float aspectRatio, radius;\n' +
+                'uniform vec3 color;\n' +
+                'uniform vec2 point;\n' +
+                'void main() {\n' +
+                '  vec2 p = vUv - point;\n' +
+                '  p.x *= aspectRatio;\n' +
+                '  o = vec4(texture(uTarget, vUv).xyz + exp(-dot(p, p) / radius) * color, 1.0);\n' +
+                '}',
+            advection: HEAD +
+                'uniform sampler2D uVelocity, uSource;\n' +
+                'uniform vec2 velocityTexel;\n' +
+                'uniform float dt;\n' +
+                'uniform vec4 dissipation;\n' +
+                'void main() {\n' +
+                '  vec2 coord = vUv - dt * texture(uVelocity, vUv).xy * velocityTexel;\n' +
+                '  o = texture(uSource, coord) / (1.0 + dissipation * dt);\n' +
+                '}',
+            divergence: HEAD +
+                'uniform sampler2D uVelocity;\n' +
+                'void main() {\n' +
+                '  float L = texture(uVelocity, vL).x;\n' +
+                '  float R = texture(uVelocity, vR).x;\n' +
+                '  float T = texture(uVelocity, vT).y;\n' +
+                '  float B = texture(uVelocity, vB).y;\n' +
+                '  vec2 C = texture(uVelocity, vUv).xy;\n' +
+                '  if (vL.x < 0.0) L = -C.x;\n' +
+                '  if (vR.x > 1.0) R = -C.x;\n' +
+                '  if (vT.y > 1.0) T = -C.y;\n' +
+                '  if (vB.y < 0.0) B = -C.y;\n' +
+                '  o = vec4(0.5 * (R - L + T - B), 0.0, 0.0, 1.0);\n' +
+                '}',
+            curl: HEAD +
+                'uniform sampler2D uVelocity;\n' +
+                'void main() {\n' +
+                '  float L = texture(uVelocity, vL).y;\n' +
+                '  float R = texture(uVelocity, vR).y;\n' +
+                '  float T = texture(uVelocity, vT).x;\n' +
+                '  float B = texture(uVelocity, vB).x;\n' +
+                '  o = vec4(0.5 * (R - L - T + B), 0.0, 0.0, 1.0);\n' +
+                '}',
+            vorticity: HEAD +
+                'uniform sampler2D uVelocity, uCurl;\n' +
+                'uniform float curl, dt;\n' +
+                'void main() {\n' +
+                '  float L = texture(uCurl, vL).x;\n' +
+                '  float R = texture(uCurl, vR).x;\n' +
+                '  float T = texture(uCurl, vT).x;\n' +
+                '  float B = texture(uCurl, vB).x;\n' +
+                '  float C = texture(uCurl, vUv).x;\n' +
+                '  vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(R) - abs(L));\n' +
+                '  force /= length(force) + 0.0001;\n' +
+                '  force *= curl * C;\n' +
+                '  force.y *= -1.0;\n' +
+                '  vec2 v = texture(uVelocity, vUv).xy + force * dt;\n' +
+                '  o = vec4(clamp(v, -1000.0, 1000.0), 0.0, 1.0);\n' +
+                '}',
+            scale: HEAD +
+                'uniform sampler2D uTexture;\n' +
+                'uniform float value;\n' +
+                'void main() {\n' +
+                '  o = value * texture(uTexture, vUv);\n' +
+                '}',
+            pressure: HEAD +
+                'uniform sampler2D uPressure, uDivergence;\n' +
+                'void main() {\n' +
+                '  float L = texture(uPressure, vL).x;\n' +
+                '  float R = texture(uPressure, vR).x;\n' +
+                '  float T = texture(uPressure, vT).x;\n' +
+                '  float B = texture(uPressure, vB).x;\n' +
+                '  float div = texture(uDivergence, vUv).x;\n' +
+                '  o = vec4((L + R + B + T - div) * 0.25, 0.0, 0.0, 1.0);\n' +
+                '}',
+            gradientSubtract: HEAD +
+                'uniform sampler2D uPressure, uVelocity;\n' +
+                'void main() {\n' +
+                '  float L = texture(uPressure, vL).x;\n' +
+                '  float R = texture(uPressure, vR).x;\n' +
+                '  float T = texture(uPressure, vT).x;\n' +
+                '  float B = texture(uPressure, vB).x;\n' +
+                '  vec2 v = texture(uVelocity, vUv).xy - vec2(R - L, T - B);\n' +
+                '  o = vec4(v, 0.0, 1.0);\n' +
+                '}',
+            tide: HEAD +
+                'uniform sampler2D uVelocity;\n' +
+                'uniform float time, strength, dt, aspectRatio;\n' +
+                'void main() {\n' +
+                '  vec2 p = vec2(vUv.x * aspectRatio, vUv.y);\n' +
+                '  vec2 f = vec2(0.0);\n' +
+                '  vec4 waves[4] = vec4[4](\n' +
+                '    vec4(3.1, 4.7, 0.21, 0.0),\n' +
+                '    vec4(-5.3, 2.9, 0.17, 1.7),\n' +
+                '    vec4(2.3, -6.1, 0.27, 4.1),\n' +
+                '    vec4(7.1, 3.7, 0.13, 2.6)\n' +
+                '  );\n' +
+                '  for (int i = 0; i < 4; i++) {\n' +
+                '    vec4 w = waves[i];\n' +
+                '    f += vec2(w.y, -w.x) * cos(w.x * p.x + w.y * p.y + w.z * time + w.w);\n' +
+                '  }\n' +
+                '  o = vec4(texture(uVelocity, vUv).xy + f * strength * dt, 0.0, 1.0);\n' +
+                '}',
+            seed: HEAD +
+                'uniform sampler2D uDye;\n' +
+                'uniform float time, amount, dt, aspectRatio;\n' +
+                'void main() {\n' +
+                '  vec2 d = texture(uDye, vUv).xy;\n' +
+                '  float x = vUv.x * aspectRatio;\n' +
+                '  float band = smoothstep(0.14, 0.0, vUv.y);\n' +
+                '  float n = 0.55 + 0.45 * sin(x * 4.0 + time * 0.2) * sin(x * 2.3 - time * 0.13 + 1.3);\n' +
+                '  float add = band * n * amount * dt;\n' +
+                '  float heat = (0.3 + 0.1 * sin(x * 1.3 + time * 0.07)) * 1.5;\n' +
+                '  o = vec4(d.x + add, d.y + add * heat, 0.0, 1.0);\n' +
+                '}',
+            display: HEAD +
+                'uniform sampler2D uDye;\n' +
+                'uniform vec3 ramp[6];\n' +
+                'uniform float maxAlpha;\n' +
+                'void main() {\n' +
+                '  vec2 d = texture(uDye, vUv).xy;\n' +
+                '  float a = clamp(d.x, 0.0, 1.0) * maxAlpha;\n' +
+                '  float heat = clamp(d.y / max(d.x, 0.0001), 0.0, 1.0) * 5.0;\n' +
+                '  int i = min(int(heat), 4);\n' +
+                '  vec3 c = mix(ramp[i], ramp[i + 1], heat - float(i));\n' +
+                '  o = vec4(c * a, a);\n' +
+                '}'
+        };
+
+        function FluidSolver(gl) {
+            this.gl = gl;
+            this.textures = [];
+            this.framebuffers = [];
+            this.aspect = 1;
+
+            var vertex = this.compile(gl.VERTEX_SHADER, VERTEX);
+            this.programs = {};
+            for (var name in SHADERS) {
+                if (SHADERS.hasOwnProperty(name)) {
+                    this.programs[name] = this.link(vertex, this.compile(gl.FRAGMENT_SHADER, SHADERS[name]));
+                }
+            }
+
+            gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+            gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
+            gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+            gl.enableVertexAttribArray(0);
+            gl.disable(gl.BLEND);
+
+            this.allocate();
+        }
+
+        FluidSolver.create = function (canvas) {
+            var gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false });
+            if (!gl) return null;
+            if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) return null;
+            try {
+                return new FluidSolver(gl);
+            } catch (e) {
+                return null;
+            }
+        };
+
+        FluidSolver.prototype.resize = function () {
+            var w = this.gl.canvas.width;
+            var h = this.gl.canvas.height;
+            var aspect = w / Math.max(1, h);
+            if (Math.abs(aspect - this.aspect) / this.aspect > 0.15) this.allocate();
+        };
+
+        FluidSolver.prototype.splat = function (x, y, dx, dy, density, heat) {
+            var gl = this.gl;
+            var p = this.use('splat');
+            gl.uniform1f(p.u('aspectRatio'), this.aspect);
+            gl.uniform2f(p.u('point'), x, y);
+            gl.uniform1f(p.u('radius'), SPLAT_RADIUS);
+
+            gl.uniform1i(p.u('uTarget'), this.bind(this.velocity.read, 0));
+            gl.uniform3f(p.u('color'), dx * SPLAT_FORCE, dy * SPLAT_FORCE, 0);
+            this.draw(this.velocity.write);
+            this.velocity.swap();
+
+            gl.uniform1i(p.u('uTarget'), this.bind(this.dye.read, 0));
+            gl.uniform3f(p.u('color'), density, density * heat, 0);
+            this.draw(this.dye.write);
+            this.dye.swap();
+        };
+
+        FluidSolver.prototype.ambient = function (time, dt) {
+            var gl = this.gl;
+            var p = this.use('tide');
+            gl.uniform1i(p.u('uVelocity'), this.bind(this.velocity.read, 0));
+            gl.uniform1f(p.u('time'), time);
+            gl.uniform1f(p.u('strength'), TIDE_STRENGTH);
+            gl.uniform1f(p.u('dt'), dt);
+            gl.uniform1f(p.u('aspectRatio'), this.aspect);
+            this.draw(this.velocity.write);
+            this.velocity.swap();
+
+            p = this.use('seed');
+            gl.uniform1i(p.u('uDye'), this.bind(this.dye.read, 0));
+            gl.uniform1f(p.u('time'), time);
+            gl.uniform1f(p.u('amount'), SEED_AMOUNT);
+            gl.uniform1f(p.u('dt'), dt);
+            gl.uniform1f(p.u('aspectRatio'), this.aspect);
+            this.draw(this.dye.write);
+            this.dye.swap();
+        };
+
+        FluidSolver.prototype.step = function (dt) {
+            var gl = this.gl;
+            var v = this.velocity;
+
+            var p = this.use('curl', v.read.texel);
+            gl.uniform1i(p.u('uVelocity'), this.bind(v.read, 0));
+            this.draw(this.curl);
+
+            p = this.use('vorticity', v.read.texel);
+            gl.uniform1i(p.u('uVelocity'), this.bind(v.read, 0));
+            gl.uniform1i(p.u('uCurl'), this.bind(this.curl, 1));
+            gl.uniform1f(p.u('curl'), CURL);
+            gl.uniform1f(p.u('dt'), dt);
+            this.draw(v.write);
+            v.swap();
+
+            p = this.use('divergence', v.read.texel);
+            gl.uniform1i(p.u('uVelocity'), this.bind(v.read, 0));
+            this.draw(this.divergence);
+
+            p = this.use('scale');
+            gl.uniform1i(p.u('uTexture'), this.bind(this.pressure.read, 0));
+            gl.uniform1f(p.u('value'), 0.8);
+            this.draw(this.pressure.write);
+            this.pressure.swap();
+
+            p = this.use('pressure', v.read.texel);
+            gl.uniform1i(p.u('uDivergence'), this.bind(this.divergence, 0));
+            for (var i = 0; i < PRESSURE_ITERATIONS; i++) {
+                gl.uniform1i(p.u('uPressure'), this.bind(this.pressure.read, 1));
+                this.draw(this.pressure.write);
+                this.pressure.swap();
+            }
+
+            p = this.use('gradientSubtract', v.read.texel);
+            gl.uniform1i(p.u('uPressure'), this.bind(this.pressure.read, 0));
+            gl.uniform1i(p.u('uVelocity'), this.bind(v.read, 1));
+            this.draw(v.write);
+            v.swap();
+
+            p = this.use('advection');
+            gl.uniform2f(p.u('velocityTexel'), v.read.texel[0], v.read.texel[1]);
+            gl.uniform1f(p.u('dt'), dt);
+            gl.uniform1i(p.u('uVelocity'), this.bind(v.read, 0));
+            gl.uniform1i(p.u('uSource'), this.bind(v.read, 0));
+            gl.uniform4f(p.u('dissipation'), VELOCITY_DISSIPATION, VELOCITY_DISSIPATION, 0, 0);
+            this.draw(v.write);
+            v.swap();
+
+            gl.uniform1i(p.u('uVelocity'), this.bind(v.read, 0));
+            gl.uniform1i(p.u('uSource'), this.bind(this.dye.read, 1));
+            gl.uniform4f(p.u('dissipation'), DYE_DISSIPATION, HEAT_DISSIPATION, 0, 0);
+            this.draw(this.dye.write);
+            this.dye.swap();
+        };
+
+        FluidSolver.prototype.render = function () {
+            var gl = this.gl;
+            var p = this.use('display');
+            gl.uniform1i(p.u('uDye'), this.bind(this.dye.read, 0));
+            var flat = [];
+            for (var i = 0; i < RAMP_STOPS; i++) {
+                flat.push(RAMP[i][0], RAMP[i][1], RAMP[i][2]);
+            }
+            gl.uniform3fv(p.u('ramp[0]'), flat);
+            gl.uniform1f(p.u('maxAlpha'), MAX_ALPHA);
+            this.draw(null);
+        };
+
+        FluidSolver.prototype.clear = function () {
+            var gl = this.gl;
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+        };
+
+        FluidSolver.prototype.dispose = function () {
+            var gl = this.gl;
+            for (var i = 0; i < this.textures.length; i++) gl.deleteTexture(this.textures[i]);
+            for (var j = 0; j < this.framebuffers.length; j++) gl.deleteFramebuffer(this.framebuffers[j]);
+            for (var name in this.programs) {
+                if (this.programs.hasOwnProperty(name)) gl.deleteProgram(this.programs[name].program);
+            }
+            this.textures = [];
+            this.framebuffers = [];
+        };
+
+        FluidSolver.prototype.allocate = function () {
+            var gl = this.gl;
+            for (var i = 0; i < this.textures.length; i++) gl.deleteTexture(this.textures[i]);
+            for (var j = 0; j < this.framebuffers.length; j++) gl.deleteFramebuffer(this.framebuffers[j]);
+            this.textures = [];
+            this.framebuffers = [];
+
+            var w = gl.canvas.width;
+            var h = gl.canvas.height;
+            this.aspect = w / Math.max(1, h);
+            var sim = this.size(SIM_RES);
+            var dye = this.size(DYE_RES);
+            this.velocity = this.double(sim, gl.RG16F, gl.RG);
+            this.dye = this.double(dye, gl.RG16F, gl.RG);
+            this.pressure = this.double(sim, gl.R16F, gl.RED);
+            this.divergence = this.target(sim, gl.R16F, gl.RED);
+            this.curl = this.target(sim, gl.R16F, gl.RED);
+        };
+
+        FluidSolver.prototype.size = function (resolution) {
+            var long = Math.round(resolution * Math.max(this.aspect, 1 / this.aspect));
+            return this.aspect >= 1 ? [long, resolution] : [resolution, long];
+        };
+
+        FluidSolver.prototype.target = function (size, internalFormat, format) {
+            var gl = this.gl;
+            var width = size[0];
+            var height = size[1];
+            var texture = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, texture);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, width, height, 0, format, gl.HALF_FLOAT, null);
+            var fbo = gl.createFramebuffer();
+            gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+            gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+            if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('Half-float render targets are not supported');
+            gl.viewport(0, 0, width, height);
+            gl.clearColor(0, 0, 0, 1);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            this.textures.push(texture);
+            this.framebuffers.push(fbo);
+            return { texture: texture, fbo: fbo, width: width, height: height, texel: [1 / width, 1 / height] };
+        };
+
+        FluidSolver.prototype.double = function (size, internalFormat, format) {
+            var pair = { read: this.target(size, internalFormat, format), write: this.target(size, internalFormat, format) };
+            return {
+                get read() { return pair.read; },
+                get write() { return pair.write; },
+                swap: function () {
+                    var tmp = pair.read;
+                    pair.read = pair.write;
+                    pair.write = tmp;
+                }
+            };
+        };
+
+        FluidSolver.prototype.use = function (name, texel) {
+            var p = this.programs[name];
+            this.gl.useProgram(p.program);
+            var location = p.u('texelSize');
+            if (location) this.gl.uniform2f(location, texel ? texel[0] : 0, texel ? texel[1] : 0);
+            return p;
+        };
+
+        FluidSolver.prototype.bind = function (target, unit) {
+            var gl = this.gl;
+            gl.activeTexture(gl.TEXTURE0 + unit);
+            gl.bindTexture(gl.TEXTURE_2D, target.texture);
+            return unit;
+        };
+
+        FluidSolver.prototype.draw = function (target) {
+            var gl = this.gl;
+            if (target) {
+                gl.viewport(0, 0, target.width, target.height);
+                gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
+            } else {
+                gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+                gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+            }
+            gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+        };
+
+        FluidSolver.prototype.compile = function (type, source) {
+            var gl = this.gl;
+            var shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) || 'Shader failed to compile');
+            return shader;
+        };
+
+        FluidSolver.prototype.link = function (vertex, fragment) {
+            var gl = this.gl;
+            var program = gl.createProgram();
+            gl.attachShader(program, vertex);
+            gl.attachShader(program, fragment);
+            gl.bindAttribLocation(program, 0, 'aPosition');
+            gl.linkProgram(program);
+            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'Program failed to link');
+            var uniforms = {};
+            var count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+            for (var i = 0; i < count; i++) {
+                var name = gl.getActiveUniform(program, i).name;
+                uniforms[name] = gl.getUniformLocation(program, name);
+            }
+            return {
+                program: program,
+                u: function (name) { return uniforms.hasOwnProperty(name) ? uniforms[name] : null; }
+            };
+        };
+
+        // --- Driver: fit the canvas, stir on pointer move, run the ambient tide. ---
+
+        var IDLE_MS = 1500;
+        var IDLE_STEP_MS = 1000 / 30;
+
+        function fit() {
+            canvas.width = Math.max(1, Math.round(canvas.clientWidth));
+            canvas.height = Math.max(1, Math.round(canvas.clientHeight));
+        }
+        fit();
+
+        var solver = FluidSolver.create(canvas);
+        if (!solver) {
+            canvas.remove();
+            return;
+        }
+
+        var frame = 0;
+        var lastFrame = 0;
+        var lastInput = 0;
+        var last = null;
+        var pending = null;
+
+        function tick(now) {
+            if (document.hidden) {
+                solver.clear();
+                frame = 0;
+                return;
+            }
+            frame = requestAnimationFrame(tick);
+            if (now - lastInput > IDLE_MS && now - lastFrame < IDLE_STEP_MS) return;
+            var dt = Math.min(0.034, (now - lastFrame) / 1000 || 0.016);
+            lastFrame = now;
+            if (pending) {
+                var distance = Math.hypot(pending.dx, pending.dy);
+                var density = Math.min(0.5, distance * 22);
+                var heat = Math.min(0.85, 0.22 + distance * 20);
+                solver.splat(pending.x, pending.y, pending.dx, pending.dy, density, heat);
+                pending = null;
+            }
+            solver.ambient(now / 1000, dt);
+            solver.step(dt);
+            solver.render();
+        }
+
+        function start() {
+            if (frame || document.hidden) return;
+            lastFrame = performance.now();
+            frame = requestAnimationFrame(tick);
+        }
+
+        function onMove(e) {
+            var w = canvas.clientWidth;
+            var h = canvas.clientHeight;
+            var at = { x: e.clientX, y: e.clientY };
+            if (last) {
+                var dx = (at.x - last.x) / w;
+                var dy = -(at.y - last.y) / h;
+                var distance = Math.hypot(dx, dy);
+                if (distance > 0) {
+                    pending = {
+                        x: at.x / w,
+                        y: 1 - at.y / h,
+                        dx: (pending ? pending.dx : 0) + dx,
+                        dy: (pending ? pending.dy : 0) + dy
+                    };
+                    lastInput = performance.now();
+                    start();
+                }
+            }
+            last = at;
+        }
+
+        function onLeave() { last = null; }
+
+        var resizeTimer = 0;
+        function onResize() {
+            clearTimeout(resizeTimer);
+            resizeTimer = window.setTimeout(function () {
+                fit();
+                solver.resize();
+            }, 120);
+        }
+
+        function onVisibility() {
+            if (!document.hidden) start();
+        }
+
+        window.addEventListener('pointermove', onMove, { passive: true });
+        document.addEventListener('visibilitychange', onVisibility);
+        document.documentElement.addEventListener('pointerleave', onLeave);
+        window.addEventListener('resize', onResize);
+        start();
+    })();
+    </script>
 </body>
 </html>
